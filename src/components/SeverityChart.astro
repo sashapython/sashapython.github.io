@@ -47,7 +47,9 @@ import { severityTotals, vdpTotal } from '../data/findings';
 
     const chart = echarts.init(el);
     const buildOption = () => ({
-      animation: !reduced,
+      // The wheel is drawn fully-formed on load (no entrance sweep); the
+      // continuous ticker rotation below starts once it is on screen.
+      animation: false,
       tooltip: {
         trigger: 'item',
         backgroundColor: '#18181b',

@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteContact } from '../data/site';
+import { CHANNEL_URL, ITCH_URL } from '../data/external-links';
+
+const channelUrl = CHANNEL_URL;
+const itchUrl = ITCH_URL;
+const snapshot = (await import('../data/gamedev.json')).default;
+const videos = snapshot.videos ?? [];
+const games = snapshot.games ?? [];
+---
+
+<Base
+  title="Game Dev — Coding With Sasha | Sasha Bagul"
+  description="Game development alongside security research — Unreal Engine 5 tutorials on YouTube (Coding With Sasha) and playable games on itch.io."
+>
+  <article class="px-5 pt-14 md:px-8 md:pt-20">
+    <div class="mx-auto max-w-6xl">
+      <header class="border-t border-hairline pt-10" data-reveal>
+        <h1 class="font-display text-3xl font-bold tracking-tight md:text-5xl">Game Dev</h1>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-mist md:text-base">
+          Alongside security research, I build games. My YouTube channel,
+          <a
+            href={channelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-paper underline decoration-hairline-strong underline-offset-4 transition-colors hover:decoration-accent"
+          >Coding With Sasha</a
+          >, publishes Unreal Engine 5 tutorials and build walkthroughs, and the finished games are
+          playable on <a
+            href={itchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-paper underline decoration-hairline-strong underline-offset-4 transition-colors hover:decoration-accent"
+          >itch.io</a
+          >.
+        </p>
+      </header>
+
+      <!-- YouTube: most recent uploads -->
+      <section class="mt-14 md:mt-20" data-reveal>
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
+          <h2 class="font-display text-2xl font-bold tracking-tight md:text-3xl">Most recent videos</h2>
+          <a
+            href={`${channelUrl}/videos`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[11px] uppercase tracking-[0.16em] text-dim transition-colors hover:text-paper"
+          >All videos ↗</a>
+        </div>
+
+        {
+          videos.length > 0 ? (
+            <div class="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {videos.map((v) => (
+                <a
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block border border-hairline bg-panel transition-colors hover:border-hairline-strong"
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${v.videoId}/mqdefault.jpg`}
+                    alt={v.title}
+                    class="aspect-video w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div class="px-4 py-4">
+                    <p class="text-sm font-medium leading-snug text-paper transition-colors group-hover:text-accent">
+                      {v.title}
+                    </p>
+                    {v.published && (
+                      <p class="mt-2 font-mono text-[11px] text-dim">{v.published}</p>
+                    )}
+                  </div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div class="mt-8 border border-dashed border-hairline-strong bg-panel px-6 py-10 text-center">
+              <p class="text-sm text-mist">[ Video snapshots pending ]</p>
+              <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-dim">
+                Run <code class="font-mono text-paper">node scripts/refresh-gamedev.mjs</code> and
+                rebuild, or open the channel directly.
+              </p>
+            </div>
+          )
+        }
+      </section>
+
+      <!-- itch.io: released games -->
+      <section class="mt-14 md:mt-24" data-reveal>
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-hairline pb-4">
+          <h2 class="font-display text-2xl font-bold tracking-tight md:text-3xl">On itch.io</h2>
+          <a
+            href={itchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[11px] uppercase tracking-[0.16em] text-dim transition-colors hover:text-paper"
+          >All games ↗</a>
+        </div>
+
+        {
+          games.length > 0 ? (
+            <div class="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2">
+              {games.map((g) => (
+                <a
+                  href={g.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex gap-5 border border-hairline bg-panel p-4 transition-colors hover:border-hairline-strong"
+                >
+                  {
+                    g.cover && (
+                      <img
+                        src={g.cover}
+                        alt={g.title}
+                        class="h-[86px] w-[110px] flex-none rounded-[3px] object-cover"
+                        loading="lazy"
+                      />
+                    )
+                  }
+                  <div class="min-w-0">
+                    <p class="text-[15px] font-medium text-paper transition-colors group-hover:text-accent">
+                      {g.title}
+                    </p>
+                    {g.blurb && <p class="mt-1.5 text-xs leading-relaxed text-mist">{g.blurb}</p>}
+                  </div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div class="mt-8 border border-dashed border-hairline-strong bg-panel px-6 py-10 text-center">
+              <p class="text-sm text-mist">[ Game snapshots pending ]</p>
+            </div>
+          )
+        }
+      </section>
+
+      <p class="mt-14 border-t border-hairline pt-8 text-xs leading-relaxed text-dim" data-reveal>
+        Games and tutorials are published under {siteContact.name}'s channel and itch.io profile;
+        this page keeps pointers and highlights only.
+      </p>
+    </div>
+  </article>
+</Base>
