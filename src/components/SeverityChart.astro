@@ -60,6 +60,10 @@ import { severityTotals, vdpTotal } from '../data/findings';
         {
           type: 'pie',
           radius: ['62%', '86%'],
+          // Slow continuous rotation (native ECharts wheel motion; inert when
+          // animation is disabled under reduced motion)
+          rotationStep: 0.15,
+          rotationTiming: 'linear',
           center: ['50%', '50%'],
           avoidLabelOverlap: false,
           itemStyle: { borderColor: '#09090b', borderWidth: 2 },
