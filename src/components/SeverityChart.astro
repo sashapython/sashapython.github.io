@@ -1,0 +1,105 @@
+---
+import { severityTotals, vdpTotal } from '../data/findings';
+---
+
+<div class="relative">
+  <div
+    id="severity-chart"
+    class="h-[340px] w-full md:h-[400px]"
+    data-critical={severityTotals.critical}
+    data-high={severityTotals.high}
+    data-medium={severityTotals.medium}
+    data-total={vdpTotal}
+  ></div>
+  <!-- Center total, kept out of the canvas so it stays crisp -->
+  <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+    <span data-count class="font-mono text-4xl font-medium text-paper" aria-hidden="true">{vdpTotal}</span>
+    <span class="mt-1 text-[10px] uppercase tracking-[0.2em] text-dim" aria-hidden="true">VDP findings</span>
+    <span class="sr-only">{vdpTotal} vulnerability disclosure program findings</span>
+  </div>
+</div>
+
+<script>
+  import * as echarts from 'echarts/core';
+  import { PieChart } from 'echarts/charts';
+  import { TooltipComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
+
+  echarts.use([PieChart, TooltipComponent, CanvasRenderer]);
+
+  const el = document.getElementById('severity-chart');
+
+  function init() {
+    if (!el) return;
+    const reduced =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      navigator.webdriver === true;
+    const root = el.closest('[data-severity-root]') ?? document;
+    const dataVal = (name: string) => Number(el.dataset[name.toLowerCase()] ?? 0);
+
+    let mode: 'share' | 'counts' = 'share';
+
+    const chart = echarts.init(el);
+    const buildOption = () => ({
+      animation: !reduced,
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: '#18181b',
+        borderColor: '#2e2e36',
+        borderWidth: 1,
+        padding: [8, 12],
+        textStyle: { color: '#fafafa', fontSize: 12 },
+        formatter: (p: { name: string; value: number; percent: number; color: string }) => {
+          const label = mode === 'share'
+            ? `${p.percent}% of ${dataVal('total')} findings`
+            : `${p.value} of ${dataVal('total')} findings`;
+          return `<span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:${p.color};margin-right:6px;"></span>${p.name}&nbsp;·&nbsp;${label}`;
+        },
+      },
+      series: [
+        {
+          type: 'pie',
+          radius: ['62%', '86%'],
+          center: ['50%', '50%'],
+          avoidLabelOverlap: false,
+          itemStyle: { borderColor: '#09090b', borderWidth: 2 },
+          label: {
+            color: '#a1a1aa',
+            fontSize: 11,
+            fontFamily: 'JetBrains Mono, monospace',
+            formatter: (p: { name: string; percent: number; value: number }) => ({
+              share: `${p.name} ${Math.round(p.percent)}%`,
+              counts: `${p.name} ${p.value}`,
+            })[mode],
+          },
+          labelLine: { length: 14, lineStyle: { color: '#2e2e36' } },
+          data: [
+            { name: 'Critical', value: dataVal('critical'), itemStyle: { color: '#a85454' } },
+            { name: 'High', value: dataVal('high'), itemStyle: { color: '#c08b45' } },
+            { name: 'Medium', value: dataVal('medium'), itemStyle: { color: '#5f8ac7' } },
+          ],
+        },
+      ],
+    });
+
+    chart.setOption(buildOption());
+
+    // Toggle between share view and counts view
+    root.querySelectorAll<HTMLButtonElement>('[data-sev-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.sevMode === 'counts' ? 'counts' : 'share';
+        root.querySelectorAll<HTMLButtonElement>('[data-sev-mode]').forEach((b) => {
+          const on = b.dataset.sevMode === mode;
+          b.setAttribute('aria-pressed', String(on));
+          b.classList.toggle('text-paper', on);
+          b.classList.toggle('border-hairline-strong', on);
+          b.classList.toggle('text-dim', !on);
+          b.classList.toggle('border-transparent', !on);
+        });
+        chart.setOption(buildOption());
+      });
+    });
+  }
+
+  (document.fonts?.ready ?? Promise.resolve()).then(init);
+</script>

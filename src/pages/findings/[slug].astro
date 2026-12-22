@@ -1,0 +1,208 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import SevChip from '../../components/SevChip.astro';
+import StatusChip from '../../components/StatusChip.astro';
+import { getFinding, programs, allFindings } from '../../data/findings';
+import { disclosureNotice } from '../../data/site';
+
+export function getStaticPaths() {
+  return allFindings.map((finding) => ({ params: { slug: finding.slug }, props: { finding } }));
+}
+
+const { finding } = Astro.props;
+const program = programs.find((p) => p.id === finding.program)!;
+const idx = allFindings.findIndex((f) => f.slug === finding.slug);
+const prev = allFindings[idx - 1];
+const next = allFindings[idx + 1];
+const hasSummary = Boolean(finding.summary);
+
+/**
+ * Proof-of-recognition screenshot: Texas A&M findings only.
+ * Convention: drop the file at `public/proofs/<slug>.png`
+ * (jpg/jpeg/webp also accepted) and rebuild.
+ */
+const proofExtensions = ['png', 'jpg', 'jpeg', 'webp'] as const;
+const proofImage =
+  finding.program === 'tamu'
+    ? (proofExtensions
+        .map((ext) => `/proofs/${finding.slug}.${ext}`)
+        .find((path) => existsSync(`public${path}`)) ?? null)
+    : null;
+
+// Summaries are plain text with **bold** spans and [REDACTED] markers —
+// escape HTML first, then render placeholders as redaction bars and bold
+// markers as real <strong> elements.
+const summaryHtml = finding.summary
+  ? finding.summary
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\[(?:REDACTED|redacted)\]/g, '<span class="redact">REDACTED</span>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-paper">$1</strong>')
+  : null;
+---
+
+<Base
+  title={`${finding.fid} — ${finding.title} | Sasha Bagul`}
+  description={`Confirmed ${finding.type.toLowerCase()} finding (${finding.severity}), reported through responsible disclosure. ${program.name}.`}
+>
+  <article class="px-5 pt-14 md:px-8 md:pt-20">
+    <div class="mx-auto max-w-3xl">
+      <a
+        href="/#programs"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-dim transition-colors hover:text-paper"
+      >
+        <span aria-hidden="true">←</span> All findings
+      </a>
+
+      <header class="mt-10 border-t border-hairline pt-10">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span class="font-mono text-xs text-dim">{finding.fid}</span>
+          <span class="text-xs text-dim">·</span>
+          <span class="font-mono text-xs uppercase tracking-[0.14em] text-mist">{program.shortName}</span>
+        </div>
+        <h1 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+          {finding.title}
+        </h1>
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <SevChip severity={finding.severity} />
+          <StatusChip status={finding.status} />
+        </div>
+      </header>
+
+      <!-- Meta grid -->
+      <dl class="mt-10 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4">
+        <div class="bg-panel px-4 py-4">
+          <dt class="text-[10px] uppercase tracking-[0.18em] text-dim">Program</dt>
+          <dd class="mt-1.5 text-sm text-paper">{program.shortName}</dd>
+        </div>
+        <div class="bg-panel px-4 py-4">
+          <dt class="text-[10px] uppercase tracking-[0.18em] text-dim">Class</dt>
+          <dd class="mt-1.5 text-sm text-paper">{finding.type}</dd>
+        </div>
+        <div class="bg-panel px-4 py-4">
+          <dt class="text-[10px] uppercase tracking-[0.18em] text-dim">Group</dt>
+          <dd class="mt-1.5 text-sm text-paper">{finding.group ?? '—'}</dd>
+        </div>
+        <div class="bg-panel px-4 py-4">
+          <dt class="text-[10px] uppercase tracking-[0.18em] text-dim">Severity</dt>
+          <dd class="mt-1.5 text-sm capitalize text-paper">{finding.severity}</dd>
+        </div>
+      </dl>
+
+      <!-- Report note -->
+      {
+        finding.note && (
+          <aside class="mt-8 border-l border-hairline-strong pl-5" data-reveal>
+            <p class="text-[10px] uppercase tracking-[0.18em] text-dim">Handling note</p>
+            <p class="mt-2 text-sm leading-relaxed text-mist">{finding.note}</p>
+          </aside>
+        )
+      }
+
+      <!-- Public summary slot -->
+      <section class="mt-10" data-reveal>
+        {
+          summaryHtml ? (
+            <p class="max-w-prose text-[15px] leading-relaxed text-mist md:text-base" set:html={summaryHtml} />
+          ) : (
+            <div class="border border-dashed border-hairline-strong bg-panel px-6 py-10 text-center">
+              <p class="text-sm text-mist">[ Summary slot ]</p>
+              <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-dim">
+                This paragraph carries the public write-up of the report once remediation allows it.
+              </p>
+            </div>
+          )
+        }
+      </section>
+
+      <!-- Disclosure rationale -->
+      <details class="group mt-8 border border-hairline bg-panel" data-reveal>
+        <summary
+          class="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-paper transition-colors hover:text-mist [&::-webkit-details-marker]:hidden"
+        >
+          Why does this report not have more detail?
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0 text-dim transition-transform duration-200 group-open:rotate-180"
+          >
+            <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </summary>
+        <div class="border-t border-hairline px-5 py-4 text-sm leading-relaxed text-mist">
+          <p>
+            The full report — with technical detail beyond this brief — was sent to the appropriate
+            program of record. I have not received confirmation of patching or approval to release
+            the complete document, so only this public summary appears here until then.
+          </p>
+        </div>
+      </details>
+
+      <!-- Proof of recognition (Texas A&M findings only) -->
+      {
+        finding.program === 'tamu' && (
+          <section class="mt-10" data-reveal>
+            {proofImage ? (
+              <figure>
+                <img
+                  src={proofImage}
+                  alt={`Proof of recognition — ${finding.fid}`}
+                  class="w-full max-w-xl border border-hairline"
+                  loading="lazy"
+                />
+                <figcaption class="mt-2.5 text-xs text-dim">Proof of recognition, captured at the time of report.</figcaption>
+              </figure>
+            ) : (
+              <div class="border border-dashed border-hairline-strong bg-panel px-6 py-8 text-center">
+                <p class="text-sm text-mist">[ Proof of recognition ]</p>
+                <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-dim">
+                  Drop the screenshot at
+                  <code class="break-all font-mono text-paper">public/proofs/{finding.slug}.png</code>
+                  (jpg/webp also work) and rebuild.
+                </p>
+              </div>
+            )}
+          </section>
+        )
+      }
+
+      <!-- Disclosure boundary -->
+      <p class="mt-10 border-t border-hairline pt-8 text-xs leading-relaxed text-dim" data-reveal>
+        {disclosureNotice}
+      </p>
+
+      <!-- Prev / next -->
+      <nav class="mt-10 grid grid-cols-2 gap-px border border-hairline bg-hairline font-mono text-xs" aria-label="Findings">
+        {
+          prev ? (
+            <a href={`/findings/${prev.slug}`} class="bg-panel px-4 py-4 text-dim transition-colors hover:text-paper">
+              <span class="text-[10px] uppercase tracking-[0.14em]">← Previous</span>
+              <span class="mt-1 block truncate text-mist">{prev.fid}</span>
+            </a>
+          ) : (
+            <span class="bg-panel px-4 py-4 text-dim opacity-40" aria-disabled="true">
+              <span class="text-[10px] uppercase tracking-[0.14em]">← Previous</span>
+            </span>
+          )
+        }
+        {
+          next ? (
+            <a href={`/findings/${next.slug}`} class="bg-panel px-4 py-4 text-right transition-colors hover:text-paper">
+              <span class="text-[10px] uppercase tracking-[0.14em]">Next →</span>
+              <span class="mt-1 block truncate text-mist">{next.fid}</span>
+            </a>
+          ) : (
+            <span class="bg-panel px-4 py-4 text-right text-dim opacity-40" aria-disabled="true">
+              <span class="text-[10px] uppercase tracking-[0.14em]">Next →</span>
+            </span>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T12:00:00Z",
+  "title": "Design System: Sasha Bagul — Security Research Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#09090b",
+        "tonalRamp": [
+          "#131316",
+          "#1a1a1e",
+          "#222226",
+          "#2c2c31",
+          "#3b3b41",
+          "#54545c",
+          "#8a8a93",
+          "#f1f1f4"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#101013",
+        "tonalRamp": [
+          "#16161a",
+          "#1d1d21",
+          "#252529",
+          "#303036",
+          "#43434a",
+          "#616169",
+          "#94949d",
+          "#eaeaee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#232329",
+        "tonalRamp": [
+          "#1c1c20",
+          "#232329",
+          "#2c2c33",
+          "#37373e",
+          "#4b4b53",
+          "#6b6b74",
+          "#a2a2ab",
+          "#f0f0f3"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#2e2e36",
+        "tonalRamp": [
+          "#232327",
+          "#2e2e36",
+          "#3a3a42",
+          "#484850",
+          "#5f5f68",
+          "#86868f",
+          "#b4b4bc",
+          "#f3f3f6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fafafa",
+        "tonalRamp": [
+          "#2a2a2d",
+          "#3f3f43",
+          "#57575c",
+          "#75757b",
+          "#9c9ca2",
+          "#c4c4c9",
+          "#e2e2e6",
+          "#fafafa"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#a1a1aa",
+        "tonalRamp": [
+          "#333338",
+          "#47474d",
+          "#5e5e65",
+          "#7a7a82",
+          "#a1a1aa",
+          "#b9b9c1",
+          "#d4d4da",
+          "#eeeef0"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "#8a8a92",
+        "tonalRamp": [
+          "#2e2e32",
+          "#3f3f45",
+          "#56565c",
+          "#73737a",
+          "#8a8a92",
+          "#a5a5ad",
+          "#c6c6cc",
+          "#e9e9ec"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Working Blue",
+        "canonical": "#3b82f6",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#2547b8",
+          "#2f5fd1",
+          "#3b82f6",
+          "#6ea8fa",
+          "#9ec5fe",
+          "#dbeafe"
+        ]
+      },
+      "sev-critical": {
+        "role": "semantic",
+        "displayName": "Critical Crimson",
+        "canonical": "#a85454",
+        "tonalRamp": [
+          "#43232a",
+          "#5a2e33",
+          "#6f3a37",
+          "#7a3d3b",
+          "#a85454",
+          "#c96a6a",
+          "#e08f8c",
+          "#f3d7d6"
+        ]
+      },
+      "sev-critical-label": {
+        "role": "semantic",
+        "displayName": "Critical Label",
+        "canonical": "#c96a6a",
+        "tonalRamp": [
+          "#4d282c",
+          "#63333a",
+          "#7a3d3b",
+          "#965052",
+          "#a85454",
+          "#c96a6a",
+          "#dd9391",
+          "#f2d3d1"
+        ]
+      },
+      "sev-high": {
+        "role": "semantic",
+        "displayName": "High Amber",
+        "canonical": "#c08b45",
+        "tonalRamp": [
+          "#3f3117",
+          "#55401e",
+          "#6b5522",
+          "#7d6128",
+          "#a17334",
+          "#c08b45",
+          "#d9a968",
+          "#efcf9e"
+        ]
+      },
+      "sev-medium": {
+        "role": "semantic",
+        "displayName": "Medium Slate",
+        "canonical": "#5f8ac7",
+        "tonalRamp": [
+          "#2b2f34",
+          "#373b41",
+          "#3f4750",
+          "#4f5761",
+          "#66707c",
+          "#5f8ac7",
+          "#a8b1bb",
+          "#dfe3e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero declaration and section headlines — Bricolage Grotesque 700, tight tracking, the only expressive voice on the page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s (program names, 'Severity of record')."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card-level headings — OBB summary card, footer Contact."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text in Hanken Grotesk — blurbs, paragraphs, always measure-capped, line-height 1.625."
+      },
+      "label": {
+        "displayName": "Label-Mono",
+        "purpose": "The register voice — JetBrains Mono for report IDs, micro-labels, table cells, buttons, and every numeral that means data (tabular figures enforced globally)."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "gsap-ease-power3-out",
+        "value": "cubic-bezier(0.215, 0.61, 0.355, 1)",
+        "purpose": "The single easing of the system — count-up and entrance reveals both use GSAP power3.out."
+      },
+      {
+        "name": "count-up",
+        "value": "0→target, 1.8s power3.out, 0.3s delay",
+        "purpose": "Header counter (58) and any [data-count] statistic renders its final value instantly when prefers-reduced-motion is set."
+      },
+      {
+        "name": "reveal-entrance",
+        "value": "opacity 0→1, translateY 18px→0, 0.7s, stagger 0.09s, delay 0.15s, power3.out",
+        "purpose": "Load-time staggered entrance on [data-reveal]; below-fold content stays visible by default (no scroll-gated concealing); skipped entirely under reduced motion."
+      },
+      {
+        "name": "hover-transition",
+        "value": "transition-colors, ~150ms",
+        "purpose": "Tailwind default color transitions on nav links, rows, CTAs, toggles, and table cells."
+      },
+      {
+        "name": "lenis-anchor",
+        "value": "Lenis smooth scroll; in-page anchors offset −64px",
+        "purpose": "Smooth scrolling paired with GSAP ScrollTrigger; disabled under reduced motion."
+      },
+      {
+        "name": "reduced-motion-clamp",
+        "value": "animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important",
+        "purpose": "Global CSS clamp in src/styles/global.css under prefers-reduced-motion: reduce — the last line of defense for every effect above."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Fixed Header Rail",
+      "kind": "nav",
+      "refersTo": "header-counter",
+      "description": "56px fixed bar: mono wordmark with blue .sec suffix on the left, the tabular count-up register on the right.",
+      "html": "<div class=\"ds-header-rail\"><span class=\"ds-wordmark\">sashabagul<span class=\"ds-wordmark-suffix\">.sec</span></span><span class=\"ds-counter-group\"><span class=\"ds-counter\">58</span><span class=\"ds-counter-tag\">confirmed</span></span></div>",
+      "css": ".ds-header-rail { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 32px; background: var(--color-ink); border-bottom: 1px solid var(--color-hairline); } .ds-wordmark { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--color-paper); } .ds-wordmark-suffix { color: var(--color-accent); } .ds-counter-group { display: flex; align-items: baseline; gap: 8px; } .ds-counter { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 500; color: var(--color-paper); font-variant-numeric: tabular-nums; } .ds-counter-tag { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-dim); }"
+    },
+    {
+      "name": "Severity Chip",
+      "kind": "chip",
+      "refersTo": "chip-severity-critical",
+      "description": "Semantic severity tag: 6px dot + uppercase mono label in the severity's own hue; label-only, always paired with text.",
+      "html": "<div class=\"ds-sev-row\"><span class=\"ds-sev-chip\"><span class=\"ds-sev-dot ds-sev-dot--critical\"></span>critical</span><span class=\"ds-sev-chip\"><span class=\"ds-sev-dot ds-sev-dot--high\"></span>high</span><span class=\"ds-sev-chip\"><span class=\"ds-sev-dot ds-sev-dot--medium\"></span>medium</span></div>",
+      "css": ".ds-sev-row { display: flex; gap: 16px; align-items: center; } .ds-sev-chip { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; } .ds-sev-dot { width: 6px; height: 6px; border-radius: 9999px; } .ds-sev-chip:has(.ds-sev-dot--critical) { color: var(--color-sev-critical-label); } .ds-sev-dot--critical { background: var(--color-sev-critical); } .ds-sev-chip:has(.ds-sev-dot--high) { color: var(--color-sev-high); } .ds-sev-dot--high { background: var(--color-sev-high); } .ds-sev-chip:has(.ds-sev-dot--medium) { color: var(--color-sev-medium); } .ds-sev-dot--medium { background: var(--color-sev-medium); }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "Remediation status pill: hairline-strong outline, 4px radius, inline SVG check (Remediated) or clock (Pending Remediation), always neutral gray.",
+      "html": "<div class=\"ds-status-row\"><span class=\"ds-status-chip\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 6.5 4.5 9 10 3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Remediated</span><span class=\"ds-status-chip\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.6\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M6 3.6v2.6l1.8 1\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\"/></svg>Pending Remediation</span></div>",
+      "css": ".ds-status-row { display: flex; gap: 16px; align-items: center; } .ds-status-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--color-hairline-strong); border-radius: 4px; padding: 2px 8px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--color-mist); background: transparent; }"
+    },
+    {
+      "name": "Finding Row",
+      "kind": "custom",
+      "refersTo": "row-finding",
+      "description": "Hairline-ruled register row linking to a finding: mono report ID, title, severity chip, arrow that turns blue on hover.",
+      "html": "<a class=\"ds-finding-row\" href=\"#\"><span class=\"ds-finding-fid\">KND-01</span><span class=\"ds-finding-sev\"><span class=\"ds-sev-dot ds-sev-dot--high\"></span>high</span><span class=\"ds-finding-title\">SQL Injection — Report 1 of 2</span><span class=\"ds-finding-arrow\" aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-finding-sev, .ds-finding-row { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; } .ds-finding-row { display: grid; grid-template-columns: 88px 1fr auto 2rem; align-items: center; gap: 16px; padding: 16px 8px; border-bottom: 1px solid var(--color-hairline); text-decoration: none; color: var(--color-paper); transition: background-color 0.15s, color 0.15s; background: transparent; } .ds-finding-row:hover { background: var(--color-panel); } .ds-finding-row:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; } .ds-finding-fid { font-size: 12px; color: var(--color-dim); } .ds-finding-title { font-size: 15px; } .ds-finding-sev { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-sev-high); } .ds-sev-dot--high { width: 6px; height: 6px; border-radius: 9999px; background: var(--color-sev-high); } .ds-finding-arrow { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-dim); text-align: right; transition: color 0.15s; } .ds-finding-row:hover .ds-finding-arrow { color: var(--color-accent); }"
+    },
+    {
+      "name": "Stat Register Grid",
+      "kind": "card",
+      "refersTo": "stat-cell",
+      "description": "The signature hairline register: gap-px seam over hairline background, panel cells with a mono count over an uppercase label.",
+      "html": "<div class=\"ds-stat-register\"><a class=\"ds-stat-cell\" href=\"#\"><span class=\"ds-stat-n\">12</span><span class=\"ds-stat-label\">Kenya VDP</span></a><a class=\"ds-stat-cell\" href=\"#\"><span class=\"ds-stat-n\">6</span><span class=\"ds-stat-label\">Texas A&amp;M</span></a></div>",
+      "css": ".ds-stat-register { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-hairline); border: 1px solid var(--color-hairline); } .ds-stat-cell { display: flex; flex-direction: column; gap: 8px; background: var(--color-panel); padding: 24px; text-decoration: none; color: var(--color-paper); transition: background-color 0.15s; } .ds-stat-cell:hover { background: var(--color-hairline); } .ds-stat-cell:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; } .ds-stat-n { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 30px; font-weight: 500; color: var(--color-paper); font-variant-numeric: tabular-nums; } .ds-stat-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-dim); transition: color 0.15s; } .ds-stat-cell:hover .ds-stat-label { color: var(--color-mist); }"
+    },
+    {
+      "name": "Ghost CTA Button",
+      "kind": "button",
+      "refersTo": "cta-ghost",
+      "description": "Contact and registry actions: hairline-strong contour on panel, mono uppercase text, blue hover swap.",
+      "html": "<button class=\"ds-cta\" type=\"button\">Contact — e-mail &amp; GitHub <span aria-hidden=\"true\">↓</span></button>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--color-panel); border: 1px solid var(--color-hairline-strong); color: var(--color-paper); font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; transition: border-color 0.15s, color 0.15s; } .ds-cta:hover { border-color: var(--color-accent); color: var(--color-accent); } .ds-cta:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Mode Toggle (Share / Counts)",
+      "kind": "custom",
+      "refersTo": "cta-mode-toggle",
+      "description": "Joined donut-label toggle: active button owns the hairline-strong contour, sibling sits borderless in Dim.",
+      "html": "<div class=\"ds-mode-toggle\" role=\"group\" aria-label=\"Chart label mode\"><button type=\"button\" aria-pressed=\"true\" class=\"ds-mode-on\">Share</button><button type=\"button\" aria-pressed=\"false\" class=\"ds-mode-off\">Counts</button></div>",
+      "css": ".ds-mode-toggle { display: flex; } .ds-mode-toggle button { padding: 8px 16px; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; background: transparent; transition: border-color 0.15s, color 0.15s; } .ds-mode-on { border: 1px solid var(--color-hairline-strong); color: var(--color-paper); } .ds-mode-off { margin-left: -1px; border: 1px solid transparent; color: var(--color-dim); } .ds-mode-off:hover { color: var(--color-paper); } .ds-mode-toggle button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Certification Cards",
+      "kind": "card",
+      "refersTo": "cert-active",
+      "description": "Active cert on panel with an emerald status dot; pending cert identical in size but dashed — the shape says not-yet.",
+      "html": "<div class=\"ds-cert-row\"><span class=\"ds-cert ds-cert-active\"><span class=\"ds-cert-dot\" aria-hidden=\"true\"></span>eJPT <span class=\"ds-cert-tag\">Active · INE</span></span><span class=\"ds-cert ds-cert-pending\"><span class=\"ds-cert-glyph\" aria-hidden=\"true\">?</span>CWES <span class=\"ds-cert-tag\">Coming Soon</span></span></div>",
+      "css": ".ds-cert-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .ds-cert { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; font-size: 14px; font-family: 'Hanken Grotesk', Inter, ui-sans-serif, system-ui, sans-serif; } .ds-cert-active { border: 1px solid var(--color-hairline-strong); background: var(--color-panel); color: var(--color-paper); } .ds-cert-pending { border: 1px dashed var(--color-hairline-strong); color: var(--color-mist); } .ds-cert-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgba(52, 211, 153, 0.9); } .ds-cert-glyph { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border: 1px dashed var(--color-hairline-strong); font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--color-dim); } .ds-cert-tag { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-dim); }"
+    },
+    {
+      "name": "Summary Placeholder Slot",
+      "kind": "card",
+      "refersTo": "summary-placeholder",
+      "description": "Dashed panel box holding undisclosed technical detail — styled to be honest until the write-up is allowed.",
+      "html": "<div class=\"ds-summary-slot\"><p class=\"ds-summary-title\">[ Summary slot ]</p><p class=\"ds-summary-note\">This paragraph carries the public write-up of the report once remediation allows it.</p></div>",
+      "css": ".ds-summary-slot { border: 1px dashed var(--color-hairline-strong); background: var(--color-panel); padding: 40px 24px; text-align: center; } .ds-summary-title { margin: 0; font-size: 14px; font-family: 'Hanken Grotesk', Inter, ui-sans-serif, system-ui, sans-serif; color: var(--color-mist); } .ds-summary-note { margin: 8px auto 0; max-width: 448px; font-size: 12px; line-height: 1.625; font-family: 'Hanken Grotesk', Inter, ui-sans-serif, system-ui, sans-serif; color: var(--color-dim); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ledger of Record",
+    "overview": "The site reads as a public register, not a showcase: a fixed header with a counting total, a stats register, report-ID tables, and per-report records — all laid out like a document of account. The discipline of responsible disclosure is the design. It plays the dark-mode security-portfolio canon completely straight, executed at the Vercel/Linear craft bar: near-black ground, hairline zinc structure, tabular numerals, one working blue. No costume, no irony, no smuggled quirk.\n\nConfirmed rejections: neon-cyberpunk tropes, glowing matrices, wireframe globes, pulsing orbs, glassmorphism beyond the header's single 4px backdrop blur, and uniform 3-card bento grids — the three program sections are deliberately structurally distinct from each other (grouped list, data table, single summary card). Severity color appears only where triage semantics require it, always paired with a text label. Nothing on the page identifies a target: the register's honesty is its visual character.\n\nMotion is functional garnish — a count-up total, a staggered entrance, smooth anchor scrolling — and all of it collapses cleanly under prefers-reduced-motion (final counter value renders instantly, Lenis and GSAP reveals are skipped, the ECharts donut renders without animation, and a global CSS rule clamps all animation and transition durations to 0.01ms).",
+    "keyCharacteristics": [
+      "Near-black ledger ground (#09090b) with hairline 1px zinc contours (#232329, #2e2e36)",
+      "Display grotesk (Bricolage Grotesque) over a crisp sans (Hanken Grotesk), with JetBrains Mono carrying every identifier, label, and count",
+      "Tabular numerals wherever data appears, enforced globally via font-variant-numeric: tabular-nums on .num, table, and [data-count]",
+      "Depth by tonal stepping — ink → panel → hairline — never by shadow",
+      "Square-corner surfaces; dashed 1px borders mark pending or placeholder content",
+      "Severity accents (muted crimson, amber, slate) are semantic-only; one working blue owns interaction and identity",
+      "Structure is drawn, not floated: 1px borders and gap-px hairline grids instead of shadows or gaps"
+    ],
+    "rules": [
+      {
+        "name": "The Severity Speaks Once Rule",
+        "body": "Crimson, amber, and slate appear only on severity content — chip text, dots, donut slices — never as decoration. Audit test: no severity hue may be found outside a chip/dot/slice/label that names a severity.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Working Blue Rule",
+        "body": "Blue is interaction and identity — focus, hover, links, the count phrase, the .sec suffix — and nothing else. It never marks severity, never fills a panel, and never appears in a section by default.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "Every count renders in JetBrains Mono with tabular figures — global.css applies font-variant-numeric: tabular-nums to .num, table, and [data-count] globally, and every statistic in the markup carries one of those hooks. Audit test: no proportional-digit number anywhere on the site.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whispered Label Rule",
+        "body": "System metadata whispers at 10–11px mono uppercase with 0.12–0.2em tracking in Dim, naming tables and slots (\"SQL Injection · 3 reports\", \"Program\", \"Handling note\") — functional register headings, never display eyebrows marketing a section.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Seam Rule",
+        "body": "Structure is drawn, not floated: 1px borders (#232329/#2e2e36), gap-px seams over hairline backgrounds, and tonal panel fills create separation — never shadow, never ambient glow. Audit test: removing panel backgrounds must not collapse the layout, because the seams carry it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Ledger Rule",
+        "body": "Nothing floats. If a surface needs emphasis, step it tonally (panel over ink) or contour it (hairline-strong); if it needs to be found, put it inside a drawn register. Shadows are not part of this world's vocabulary.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do render every number in JetBrains Mono with tabular figures — give statistics one of the global hooks (.num, table, [data-count]), and keep counters inside [data-count] so the count-up and reduced-motion fallback find them.",
+      "Do keep severity color semantic-only: chip text, 6px dot, or donut slice, always paired with its text label; critical text uses the lighter #c96a6a tint while graphics keep #a85454.",
+      "Do draw structure with the hairline pair — 1px #232329 contours by default, #2e2e36 for interactive emphasis — and build registers with gap-px grids over hairline backgrounds on bg-panel cells.",
+      "Do carry the placeholder idiom for withheld or pending content: dashed hairline-strong borders, mono uppercase tags, and bracketed copy (\"[ Summary slot ]\", \"[handle pending]\", \"—\").",
+      "Do honor prefers-reduced-motion at every layer: instant final counter, no Lenis, no GSAP reveals, animation: false on ECharts, and the global 0.01ms clamp in global.css. Focus stays visible everywhere via the 2px blue :focus-visible outline (2px offset).",
+      "Do keep program sections structurally distinct from one another — Kenya's grouped report list, Texas A&M's data table, OBB's single summary card — the asymmetry is the system, not a layout accident."
+    ],
+    "donts": [
+      "Don't add box-shadows, glows, or new backdrop blurs; the header's 4px backdrop-blur-sm is the only atmospheric effect in the world. Depth is tonal stepping, per the Flat Ledger Rule.",
+      "Don't exceed 4px rounding (status chip) on any surface — no pills larger than that, no rounded cards, no rounded buttons.",
+      "Don't use neon, glowing matrices, wireframe globes, pulsing orbs, glassmorphism, or uniform 3-card bento grids; no new blue beyond the working accent, and no severity hue as decoration.",
+      "Don't name targets, endpoints, payloads, or PII anywhere — findings are described by class, severity, and status only; every number must trace to a real confirmed report.",
+      "Don't use emerald/green outside live-state signals (active cert dot, copy confirmation) — it is not a token and stays out of severity, links, and decoration.",
+      "Don't let the register voice drift: labels stay 10–11px mono uppercase in Dim, tables stay mono, and display type stays out of data contexts. (Three deep-tint *-soft severity colors are declared in src/styles/global.css but unused in the build — do not adopt them without a visual reason; they are not part of the shipped system.)"
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "22f2ff9c78479ea320ed4c8b67b16e5f0fb8e16536985067823f297214700b02"
+  }
+}

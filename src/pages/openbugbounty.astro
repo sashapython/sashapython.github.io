@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { obbReports, obbCount, obbProfileUrl, obbUsername } from '../data/findings';
+---
+
+<Base
+  title="Open Bug Bounty Registry | Sasha Bagul"
+  description={`${obbCount} reports on record in the Open Bug Bounty registry (researcher ${obbUsername}), reported responsibly.`}
+>
+  <article class="px-5 pt-14 md:px-8 md:pt-20">
+    <div class="mx-auto max-w-4xl">
+      <header class="border-t border-hairline pt-10" data-reveal>
+        <h1 class="font-display text-3xl font-bold tracking-tight md:text-5xl">Open Bug Bounty</h1>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-mist md:text-base">
+          {obbCount} reports on record, disclosed and coordinated with site owners through the Open
+          Bug Bounty registry. Every row below links directly to the public report.
+        </p>
+        <p class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-mist">
+          <span>All reports by {`Sasha Bagul`}</span>
+          <span class="text-dim">·</span>
+          <span class="font-mono text-[13px] text-paper">{obbUsername}</span>
+          <span class="text-dim">·</span>
+          <a
+            href={obbProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group font-mono text-[13px] text-paper underline decoration-hairline-strong underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            researcher profile<span class="ml-1 text-dim transition-colors group-hover:text-accent" aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </header>
+
+      <div class="mt-10 overflow-x-auto" data-reveal>
+        <table class="w-full min-w-[560px] border-collapse text-left">
+          <thead>
+            <tr class="border-y border-hairline text-[10px] uppercase tracking-[0.18em] text-dim">
+              <th scope="col" class="py-3 pr-4 font-mono font-normal">Report</th>
+              <th scope="col" class="py-3 pr-4 font-mono font-normal">Disclosed</th>
+              <th scope="col" class="py-3 pr-4 font-mono font-normal">Class</th>
+              <th scope="col" class="py-3 font-mono font-normal">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-hairline">
+            {
+              obbReports.map((r) => (
+                <tr class="transition-colors hover:bg-panel">
+                  <td class="py-3.5 pr-4 font-mono text-sm">
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="group text-paper underline decoration-transparent underline-offset-4 transition-colors hover:decoration-accent"
+                    >
+                      {r.id}<span class="ml-1 text-dim transition-colors group-hover:text-accent" aria-hidden="true">↗</span>
+                    </a>
+                  </td>
+                  <td class="py-3.5 pr-4 font-mono text-xs text-dim">{r.date ?? '—'}</td>
+                  <td class="py-3.5 pr-4 font-mono text-xs text-dim">{r.type ?? '—'}</td>
+                  <td class="py-3.5 font-mono text-xs text-mist">{r.status}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-10 border-t border-hairline pt-8 text-xs leading-relaxed text-dim">
+        No target domains, endpoints, or payloads are published on this site, by program policy.
+        Links point to the reports as hosted by the registry.
+      </p>
+    </div>
+  </article>
+</Base>

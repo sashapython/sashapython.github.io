@@ -1,0 +1,97 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import { siteContact } from '../data/site';
+
+const certImage = 'public/certs/ejpt-certificate.png';
+const hasCertImage = existsSync(certImage);
+---
+
+<Base
+  title="Certifications | Sasha Bagul"
+  description="Active and upcoming security certifications — eJPT (INE), with CWES in progress."
+>
+  <article class="px-5 pt-14 md:px-8 md:pt-20">
+    <div class="mx-auto max-w-3xl">
+      <header class="border-t border-hairline pt-10">
+        <h1 class="font-display text-3xl font-bold tracking-tight md:text-5xl">Certifications</h1>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-mist md:text-base">
+          Verified credentials, listed with their status. This page is kept current as exams are
+          scheduled, taken, and issued.
+        </p>
+      </header>
+
+      <!-- eJPT — active -->
+      <section class="mt-10" data-reveal>
+        <div class="border border-hairline-strong bg-panel">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-6 py-5">
+            <div class="flex items-center gap-4">
+              <span class="relative flex h-2 w-2" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400/90"></span>
+              </span>
+              <h2 class="font-display text-2xl font-bold tracking-tight">eJPT</h2>
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-mist">INE · Junior Penetration Tester</span>
+            </div>
+            <span class="border border-hairline-strong px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-paper">
+              Active
+            </span>
+          </div>
+          <div class="px-6 py-6">
+            <p class="max-w-prose text-sm leading-relaxed text-mist md:text-[15px]">
+              INE's practical, exam-based junior penetration testing credential — hands-on
+              assessment covering enumeration, exploitation, and post-exploitation reporting.
+            </p>
+
+            {
+              hasCertImage ? (
+                <figure class="mt-6">
+                  <img
+                    src="/certs/ejpt-certificate.png"
+                    alt="eJPT certificate"
+                    class="w-full border border-hairline"
+                    loading="lazy"
+                  />
+                </figure>
+              ) : (
+                <div class="mt-6 border border-dashed border-hairline-strong px-6 py-10 text-center">
+                  <p class="text-sm text-mist">[ Certificate image slot ]</p>
+                  <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-dim">
+                    Your screenshot goes here: drop the file at
+                    <code class="font-mono text-paper">public/certs/ejpt-certificate.png</code> and rebuild.
+                  </p>
+                </div>
+              )
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- CWES — announced -->
+      <section class="mt-6" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3 border border-dashed border-hairline-strong px-6 py-5">
+          <div class="flex items-center gap-4">
+            <span
+              class="flex h-4 w-4 items-center justify-center border border-dashed border-hairline-strong font-mono text-[10px] text-dim"
+              aria-hidden="true">?</span
+            >
+            <h2 class="font-display text-2xl font-bold tracking-tight text-mist">CWES</h2>
+            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-dim">
+              {siteContact.cwes}
+            </span>
+          </div>
+          <span
+            class="border border-dashed border-hairline-strong px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-dim"
+          >
+            In progress
+          </span>
+        </div>
+      </section>
+
+      <!-- Disclosure boundary -->
+      <p class="mt-12 border-t border-hairline pt-8 text-xs leading-relaxed text-dim">
+        Certificates are issued by their respective programs. Verification details shared on
+        request.
+      </p>
+    </div>
+  </article>
+</Base>

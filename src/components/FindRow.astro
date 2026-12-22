@@ -1,0 +1,41 @@
+---
+import SevChip from './SevChip.astro';
+import StatusChip from './StatusChip.astro';
+import type { Finding } from '../data/findings';
+
+interface Props {
+  finding: Finding;
+  /** heavier type for a lead row */
+  emphasized?: boolean;
+  /** hide the status chip (e.g. where the list stays lighter) */
+  showStatus?: boolean;
+}
+
+const { finding, emphasized = false, showStatus = true } = Astro.props;
+---
+
+<a
+  href={`/findings/${finding.slug}`}
+  class="group block border-b border-hairline py-4 transition-colors last:border-b-0 hover:bg-panel sm:grid sm:grid-cols-[5.5rem_1fr_auto_auto_2rem] sm:items-center sm:gap-4 sm:px-2"
+>
+  <div class="flex items-center justify-between gap-3 sm:contents">
+    <span class="font-mono text-xs text-dim sm:col-start-1 sm:row-start-1">{finding.fid}</span>
+    <SevChip severity={finding.severity} class="sm:col-start-3 sm:row-start-1" />
+  </div>
+  <span
+    class={`mt-1.5 block text-sm sm:mt-0 sm:col-start-2 sm:row-start-1 md:text-[15px] ${emphasized ? 'font-medium text-paper' : 'text-paper'}`}
+  >
+    {finding.title}
+  </span>
+  {
+    showStatus && (
+      <div class="hidden md:block sm:col-start-4 sm:row-start-1">
+        <StatusChip status={finding.status} />
+      </div>
+    )
+  }
+  <span
+    class="hidden text-right font-mono text-dim transition-colors group-hover:text-accent sm:col-start-5 sm:row-start-1 sm:block"
+    aria-hidden="true">→</span
+  >
+</a>

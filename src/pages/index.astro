@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import SevChip from '../components/SevChip.astro';
+import StatusChip from '../components/StatusChip.astro';
+import FindRow from '../components/FindRow.astro';
+import SeverityChart from '../components/SeverityChart.astro';
+import {
+  confirmedTotal,
+  kenyaFindings,
+  kenyaReported,
+  tamuFindings,
+  tamuReported,
+  obbCount,
+  vdpTotal,
+  severityTotals,
+} from '../data/findings';
+import { siteContact } from '../data/site';
+
+// XSS group clusters, derived from the data so groups never render empty
+const xssGroups = [
+  ...new Set(kenyaFindings.filter((x) => x.type === 'XSS').map((x) => x.group)),
+] as string[];
+
+const stat = [
+  { n: kenyaReported, label: 'Kenya VDP', href: '#kenya' },
+  { n: tamuReported, label: 'Texas A&M', href: '#tamu' },
+  { n: obbCount, label: 'Open Bug Bounty', href: '/openbugbounty' },
+  { n: vdpTotal, label: 'VDP severity ↓', href: '#severity' },
+];
+---
+
+<Base
+  title="Sasha Bagul - Student and Security Researcher"
+  description="58 confirmed vulnerability findings across government and institutional disclosure programs, reported responsibly. Student and security researcher in Dubai."
+>
+  <!-- ─── Hero ─────────────────────────────────────────────── -->
+  <section class="px-5 pt-14 md:px-8 md:pt-20">
+    <div class="mx-auto max-w-6xl text-center">
+      <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-tight md:text-6xl" data-count>
+        Student and security researcher.<br />
+        <span class="text-accent">{confirmedTotal} confirmed findings.</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-mist md:text-lg">
+        {siteContact.name} — student and security researcher based in Dubai.
+        I find and responsibly report real vulnerabilities across national and institutional
+        vulnerability disclosure programs, and the Open Bug Bounty registry.
+      </p>
+
+      <!-- Primary contact action, visible in the fold at every breakpoint -->
+      <a
+        href="#contact"
+        class="mt-7 inline-flex items-center gap-2 border border-hairline-strong bg-panel px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-paper transition-colors hover:border-accent hover:text-accent"
+      >
+        Contact — e-mail &amp; GitHub <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── Register: stats across programs ──────────────────── -->
+  <section class="mt-14 px-5 md:px-8 md:mt-20" aria-label="Findings by program">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-px border border-hairline bg-hairline md:grid-cols-4" data-reveal>
+      {
+        stat.map((s) => (
+          <a
+            href={s.href}
+            class="group flex flex-col gap-2 bg-panel px-6 py-6 transition-colors hover:bg-hairline"
+          >
+            <span class="font-mono text-3xl font-medium text-paper" data-count>{s.n}</span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-dim transition-colors group-hover:text-mist">
+              {s.label}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ─── Severity: donut, toggleable ──────────────────────── -->
+  <section id="severity" class="mt-20 scroll-mt-20 px-5 md:px-8 md:mt-28" data-severity-root>
+    <div class="mx-auto grid max-w-6xl items-center gap-10 border-t border-hairline pt-14 md:grid-cols-5 md:gap-14 md:pt-16">
+      <div class="md:col-span-2" data-reveal>
+        <h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Severity of record</h2>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-mist md:text-base">
+          Of the {vdpTotal} findings across the two disclosure programs —
+          {severityTotals.critical} critical, {severityTotals.high} high, and
+          {severityTotals.medium} medium. Ratings as confirmed by program triage.
+        </p>
+        <div class="mt-8">
+          <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-dim">Inspect</p>
+          <div class="flex" role="group" aria-label="Chart label mode">
+            <button type="button" data-sev-mode="share" aria-pressed="true" class="border border-hairline-strong px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-paper">
+              Share
+            </button>
+            <button type="button" data-sev-mode="counts" aria-pressed="false" class="-ml-px border border-transparent px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-dim transition-colors hover:text-paper">
+              Counts
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-3" data-reveal>
+        <SeverityChart />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Programs: three structurally distinct blocks ─────── -->
+  <section id="programs" class="mt-20 scroll-mt-20 px-5 md:px-8 md:mt-28">
+    <div class="mx-auto max-w-6xl">
+      <span class="sr-only" id="programs-title">Programs</span>
+
+      <!-- Kenya: grouped report list -->
+      <article id="kenya" class="scroll-mt-24 border-t border-hairline pt-14 md:pt-16">
+        <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+          <div class="max-w-xl">
+            <h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">
+              <img
+                src="/images/kenya-flag.svg"
+                alt="Kenya flag"
+                width="27"
+                height="18"
+                class="mr-3 inline-block h-[18px] w-[27px] rounded-[3px] align-middle"
+                loading="lazy"
+              /><a
+                href="https://nc4.go.ke/get-involved/cvd"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group transition-colors hover:text-accent"
+              >Kenya National VDP<span class="ml-1.5 align-[6px] text-lg font-normal text-dim transition-colors group-hover:text-accent" aria-hidden="true">↗</span></a>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-mist md:text-base">
+              Twelve confirmed findings — including a critical mass-assignment takeover of an admin
+              panel and SQL injection across three reports.
+            </p>
+          </div>
+          <span class="font-mono text-5xl font-medium text-paper" data-count>{kenyaReported}</span>
+        </div>
+
+        <div class="mt-10 border-y border-hairline">
+          <!-- Mass assignment -->
+          <div class="px-1 py-4 md:px-2">
+            {kenyaFindings
+              .filter((x) => x.type === 'Mass Assignment')
+              .map((x) => <FindRow finding={x} emphasized />)}
+          </div>
+
+          <!-- SQL injection -->
+          <section class="border-t border-hairline px-1 py-4 md:px-2">
+            <h3 class="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-dim">SQL Injection</h3>
+            {kenyaFindings.filter((x) => x.type === 'SQL Injection').map((x) => <FindRow finding={x} />)}
+          </section>
+
+          <!-- XSS groups -->
+          <section class="border-t border-hairline px-1 py-4 md:px-2">
+            <h3 class="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Cross-Site Scripting</h3>
+            {
+              xssGroups.map((g) => (
+                <div class="mt-5">
+                  <p class="mb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-dim">{g}</p>
+                  {kenyaFindings
+                    .filter((x) => x.group === g)
+                    .map((x) => <FindRow finding={x} />)}
+                </div>
+              ))
+            }
+          </section>
+        </div>
+      </article>
+
+      <!-- Texas A&M: data table -->
+      <article id="tamu" class="mt-20 scroll-mt-24 border-t border-hairline pt-14 md:mt-24 md:pt-16">
+        <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+          <div class="max-w-xl">
+            <h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">
+              <span
+                class="mr-3 inline-flex h-[30px] w-[36px] items-center justify-center rounded-[5px] bg-paper p-1 align-middle"
+                aria-hidden="true"
+              >
+                <img
+                  src="/images/tamu-logo.svg"
+                  alt="Texas A&amp;M logo"
+                  width="36"
+                  height="30"
+                  class="h-full w-auto"
+                  loading="lazy"
+                />
+              </span>
+              <a
+                href="https://www.cyber.tamus.edu/vulnerability-disclosure-policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition-colors hover:text-accent"
+              >Texas A&amp;M VDP<span class="ml-1.5 align-[6px] text-lg font-normal text-dim" aria-hidden="true">↗</span></a>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-mist md:text-base">
+              Six confirmed SQL injection findings across five institutional sites. The login-portal
+              finding was remediated during a maintenance window; one site was assessed as potentially
+              escalating to remote code execution.
+            </p>
+          </div>
+          <span class="font-mono text-5xl font-medium text-paper" data-count>{tamuReported}</span>
+        </div>
+
+        <!-- Mobile: list rows -->
+        <div class="mt-10 border-y border-hairline px-1 md:hidden">
+          {tamuFindings.map((x) => <FindRow finding={x} />)}
+        </div>
+
+        <!-- Desktop/tablet: data table -->
+        <div class="mt-10 hidden overflow-x-auto md:block" data-reveal>
+          <table class="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr class="border-y border-hairline text-[10px] uppercase tracking-[0.18em] text-dim">
+                <th scope="col" class="py-3 pr-4 font-mono font-normal">ID</th>
+                <th scope="col" class="py-3 pr-4 font-mono font-normal">Finding</th>
+                <th scope="col" class="py-3 pr-4 font-mono font-normal">Severity</th>
+                <th scope="col" class="py-3 pr-4 font-mono font-normal">Status</th>
+                <th scope="col" class="w-8 py-3 font-mono font-normal"><span class="sr-only">Link</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              {
+                tamuFindings.map((x) => (
+                  <tr class="group relative transition-colors hover:bg-panel">
+                    <td class="py-4 pr-4 font-mono text-xs text-dim">{x.fid}</td>
+                    <td class="relative py-4 text-sm text-paper md:text-[15px]">
+                      <a href={`/findings/${x.slug}`} class="after:absolute after:inset-0">{x.title}</a>
+                    </td>
+                    <td class="py-4 pr-4"><SevChip severity={x.severity} /></td>
+                    <td class="py-4 pr-4"><StatusChip status={x.status} /></td>
+                    <td class="py-4 font-mono text-mist transition-colors group-hover:text-accent" aria-hidden="true">→</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Open Bug Bounty: single summary card -->
+      <article id="obb" class="mt-20 scroll-mt-24 md:mt-24" data-reveal>
+        <a
+          href="/openbugbounty"
+          class="group flex flex-col gap-6 border border-hairline bg-panel p-8 transition-colors hover:border-hairline-strong md:flex-row md:items-center md:justify-between md:p-10"
+        >
+          <div class="flex items-center gap-8">
+            <span class="font-mono text-6xl font-medium text-paper" data-count>{obbCount}</span>
+            <div class="max-w-md">
+              <h2 class="font-display text-2xl font-bold tracking-tight md:text-3xl">Open Bug Bounty</h2>
+              <p class="mt-2 text-sm leading-relaxed text-mist">
+                {obbCount} reports on record — every one linked in the registry, alongside the
+                researcher profile.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-2 border border-hairline-strong px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-paper transition-colors group-hover:border-accent group-hover:text-accent">
+            Open registry →
+          </span>
+        </a>
+      </article>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,28 @@
+---
+import { severityLabel } from '../data/findings';
+import type { Severity } from '../data/findings';
+
+interface Props {
+  severity: Severity;
+  class?: string;
+}
+
+const { severity, class: cls = '' } = Astro.props;
+const dot: Record<Severity, string> = {
+  critical: 'bg-sev-critical',
+  high: 'bg-sev-high',
+  medium: 'bg-sev-medium',
+};
+const text: Record<Severity, string> = {
+  critical: 'text-sev-critical-label',
+  high: 'text-sev-high',
+  medium: 'text-sev-medium',
+};
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] ${text[severity]} ${cls}`}
+>
+  <span class={`h-1.5 w-1.5 rounded-full ${dot[severity]}`} aria-hidden="true"></span>
+  {severityLabel[severity]}
+</span>

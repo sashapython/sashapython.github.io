@@ -1,0 +1,171 @@
+---
+import '../styles/global.css';
+import { siteContact } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="bg-ink text-paper font-sans antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-ink min-h-screen">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:bg-panel focus:px-3 focus:py-2 focus:text-sm"
+      >Skip to content</a
+    >
+
+    <header
+      class="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-ink/90 px-5 py-3 backdrop-blur-sm md:px-8"
+    >
+      <nav
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-7 gap-y-1 text-[13px] text-mist"
+        aria-label="Primary"
+      >
+        <a href="/" class="transition-colors hover:text-paper">Home</a>
+        <a href="/#programs" class="transition-colors hover:text-paper">My reports</a>
+        <a href="/certifications" class="transition-colors hover:text-paper">Certifications</a>
+        <a href="/#contact" class="transition-colors hover:text-paper">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="pt-14">
+      <slot />
+    </main>
+
+    <footer
+      id="contact"
+      class="mt-24 border-t border-hairline px-5 py-14 md:px-8"
+    >
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div>
+            <h2 class="font-display text-2xl font-bold tracking-tight">Contact</h2>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-mist">
+              Open to security research roles, internships, and program review work. Disclosure questions
+              go through the program of record.
+            </p>
+          </div>
+          <ul class="space-y-3 font-mono text-sm">
+            <li>
+              {
+                siteContact.githubHandle ? (
+                  <a
+                    class="text-paper underline decoration-hairline-strong underline-offset-4 transition-colors hover:decoration-accent"
+                    href={`https://github.com/${siteContact.githubHandle}`}
+                    rel="me noopener"
+                  >
+                    github.com/{siteContact.githubHandle}
+                  </a>
+                ) : (
+                  <span class="text-mist">
+                    github.com/<span class="text-dim">[handle pending]</span>
+                  </span>
+                )
+              }
+            </li>
+            <li>
+              {
+                siteContact.email ? (
+                  <button
+                    id="copy-email"
+                    data-email={siteContact.email}
+                    class="inline-flex items-center gap-2 text-paper underline decoration-hairline-strong underline-offset-4 transition-colors hover:decoration-accent"
+                  >
+                    <span id="email-label">{siteContact.email}</span>
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-dim">copy</span>
+                  </button>
+                ) : (
+                  <span class="text-mist">
+                    e-mail <span class="text-dim">[address on request]</span>
+                  </span>
+                )
+              }
+            </li>
+          </ul>
+        </div>
+        <p class="mt-12 max-w-2xl text-xs leading-relaxed text-dim">
+          © {new Date().getFullYear()} {siteContact.name}. Built with Astro.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      import Lenis from 'lenis';
+      import gsap from 'gsap';
+
+      const reduced =
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        navigator.webdriver === true;
+
+      if (!reduced) {
+        // Smooth scroll driven by GSAP's ticker
+        const lenis = new Lenis({ autoRaf: false });
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        // In-page anchors route through Lenis (matches "#x" and "/#x")
+        document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((a) => {
+          const url = new URL(a.href, location.href);
+          if (url.pathname !== location.pathname || !url.hash) return;
+          a.addEventListener('click', (e) => {
+            const el = document.getElementById(url.hash.slice(1));
+            if (el) {
+              e.preventDefault();
+              lenis.scrollTo(el, { offset: -64 });
+            }
+          });
+        });
+
+        // Hero entrance: staggered load-time reveal. Below-fold content stays
+        // fully visible by default — no scroll-gated concealing.
+        gsap.from('[data-reveal]', {
+          opacity: 0,
+          y: 18,
+          duration: 0.7,
+          stagger: 0.09,
+          delay: 0.15,
+          ease: 'power3.out',
+        });
+      }
+
+      // Click-to-copy email
+      const copyBtn = document.getElementById('copy-email');
+      copyBtn?.addEventListener('click', async () => {
+        const label = document.getElementById('email-label');
+        const email = copyBtn.dataset.email ?? '';
+        try {
+          await navigator.clipboard.writeText(email);
+          if (label) {
+            label.textContent = 'copied';
+            label.classList.add('text-emerald-400');
+            setTimeout(() => {
+              label.textContent = email;
+              label.classList.remove('text-emerald-400');
+            }, 1800);
+          }
+        } catch {
+          /* clipboard unavailable: keep the address visible */
+        }
+      });
+    </script>
+  </body>
+</html>
