@@ -20,6 +20,7 @@ import { severityTotals, vdpTotal } from '../data/findings';
 </div>
 
 <script>
+  import gsap from 'gsap';
   import * as echarts from 'echarts/core';
   import { PieChart } from 'echarts/charts';
   import { TooltipComponent } from 'echarts/components';
@@ -38,6 +39,11 @@ import { severityTotals, vdpTotal } from '../data/findings';
     const dataVal = (name: string) => Number(el.dataset[name.toLowerCase()] ?? 0);
 
     let mode: 'share' | 'counts' = 'share';
+
+    // Continuous rotation state: the wheel spins forever while the page is
+    // visible; toggle rebuilds keep the current angle. Inert when reduced.
+    const ROTATE_DEG_PER_SEC = 7;
+    let rotationAngle = 90;
 
     const chart = echarts.init(el);
     const buildOption = () => ({
@@ -60,10 +66,7 @@ import { severityTotals, vdpTotal } from '../data/findings';
         {
           type: 'pie',
           radius: ['62%', '86%'],
-          // Slow continuous rotation (native ECharts wheel motion; inert when
-          // animation is disabled under reduced motion)
-          rotationStep: 0.15,
-          rotationTiming: 'linear',
+          startAngle: rotationAngle,
           center: ['50%', '50%'],
           avoidLabelOverlap: false,
           itemStyle: { borderColor: '#09090b', borderWidth: 2 },
@@ -87,6 +90,18 @@ import { severityTotals, vdpTotal } from '../data/findings';
     });
 
     chart.setOption(buildOption());
+
+    if (!reduced) {
+      gsap.ticker.add((_time: number, deltaMs: number) => {
+        if (document.hidden) return;
+        rotationAngle += (ROTATE_DEG_PER_SEC * deltaMs) / 1000;
+        if (rotationAngle > 360) rotationAngle -= 360;
+        chart.setOption(
+          { series: [{ startAngle: rotationAngle }] },
+          { lazyUpdate: true, silent: true },
+        );
+      });
+    }
 
     // Toggle between share view and counts view
     root.querySelectorAll<HTMLButtonElement>('[data-sev-mode]').forEach((btn) => {
