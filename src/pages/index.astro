@@ -21,6 +21,14 @@ const xssGroups = [
   ...new Set(kenyaFindings.filter((x) => x.type === 'XSS').map((x) => x.group)),
 ] as string[];
 
+// Self-assessed proficiency, user-specified. Rendered as restrained meters.
+const skills = [
+  { name: 'Web pentesting', level: 90 },
+  { name: 'Network pentesting — Linux & Windows', level: 25 },
+  { name: 'CTFs', level: 50 },
+  { name: 'Full-stack web development — HTML, CSS, JS, Python (Flask & Django)', level: 50 },
+];
+
 const stat = [
   { n: kenyaReported, label: 'Kenya VDP', href: '#kenya' },
   { n: tamuReported, label: 'Texas A&M', href: '#tamu' },
@@ -38,7 +46,9 @@ const stat = [
     <div class="mx-auto max-w-6xl text-center">
       <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-tight md:text-6xl" data-count>
         Student and security researcher.<br />
-        <span class="text-accent">{confirmedTotal} confirmed findings.</span>
+        <span class="text-accent">
+          Sites Hacked: <span data-countup data-total={confirmedTotal}>{confirmedTotal}</span>.
+        </span>
       </h1>
       <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-mist md:text-lg">
         {siteContact.name} — student and security researcher based in Dubai.
@@ -99,6 +109,38 @@ const stat = [
       </div>
       <div class="md:col-span-3" data-reveal>
         <SeverityChart />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Skills: percentage meters ────────────────────────── -->
+  <section id="skills" class="mt-20 px-5 md:px-8 md:mt-28" aria-label="Skills">
+    <div class="mx-auto max-w-6xl border-t border-hairline pt-14 md:pt-16">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Skills</h2>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Self-assessed</span>
+      </div>
+      <div class="mt-8 grid gap-x-16 gap-y-8 md:grid-cols-2" data-reveal>
+        {
+          skills.map((s) => (
+            <div>
+              <div class="flex items-baseline justify-between gap-6">
+                <span class="text-sm font-medium text-paper md:text-[15px]">{s.name}</span>
+                <span class="font-mono text-sm text-paper" data-count>{s.level}%</span>
+              </div>
+              <div
+                class="mt-2.5 h-1 w-full bg-hairline"
+                role="meter"
+                aria-valuenow={s.level}
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-label={`${s.name}: ${s.level}%`}
+              >
+                <div class="h-full bg-accent" style={`width: ${s.level}%`}></div>
+              </div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>

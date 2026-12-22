@@ -28,7 +28,7 @@ Reviewed primarily on desktop web by recruiters; GitHub and email are the contac
 
 ## Capabilities and Constraints
 
-- Header treatment (updated by user 2026-12-22): the nav bar carries centered text links only — no wordmark, no counter. The 55-count headline (12 + 6 + 37, recomputed from data) remains in the hero; the register row carries the per-program counts.
+- Header treatment (updated by user 2026-12-22): the nav bar carries centered text links only — Home / My reports / Certifications / Contact. The hero reads "Sites Hacked: 55" (counts up 0→55 over ~1.5s on load); a tiny footer disclaimer notes the number counts confirmed vulnerability reports across programs, not distinct sites. The register row carries per-program counts, and a Skills section shows self-assessed percentage meters (Web pentesting 90, Network pentesting 25, CTFs 50, Full-stack dev 50).
 - Certifications live on a dedicated `/certifications` page (eJPT active with certificate image, CWES dashed placeholder); the home page hero carries no cert row.
 - Kenya VDP (12 findings): 2 High SQLi, 1 Medium SQLi, 8 Medium XSS (in 2/2/4 groups), 1 Critical mass assignment (admin panel takeover).
 - Texas A&M (6 findings): 1 High login SQLi (Remediated; site under maintenance), 5 SQLi across 5 sites (1 with RCE possible).
