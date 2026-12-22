@@ -16,9 +16,9 @@ const games = snapshot.games ?? [];
 >
   <article class="px-5 pt-14 md:px-8 md:pt-20">
     <div class="mx-auto max-w-6xl">
-      <header class="border-t border-hairline pt-10" data-reveal>
+      <header class="border-t border-hairline pt-10 text-center" data-reveal>
         <h1 class="font-display text-3xl font-bold tracking-tight md:text-5xl">Game Dev</h1>
-        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-mist md:text-base">
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-mist md:text-base">
           Alongside security research, I build games. My YouTube channel,
           <a
             href={channelUrl}
@@ -137,7 +137,10 @@ const games = snapshot.games ?? [];
         }
       </section>
 
-      <p class="mt-14 border-t border-hairline pt-8 text-xs leading-relaxed text-dim" data-reveal>
+      <p
+        class="mx-auto mt-14 max-w-2xl border-t border-hairline pt-8 text-center text-xs leading-relaxed text-dim"
+        data-reveal
+      >
         Games and tutorials are published under {siteContact.name}'s channel and itch.io profile;
         this page keeps pointers and highlights only.
       </p>
